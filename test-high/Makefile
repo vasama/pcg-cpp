@@ -34,7 +34,8 @@ TARGETS           = \
     check-pcg64_k1024 check-pcg64_k1024_fast check-pcg64_k32               \
     check-pcg64_k32_fast check-pcg64_k32_oneseq check-pcg64_once_insecure  \
     check-pcg64_oneseq check-pcg64_oneseq_once_insecure check-pcg64_unique \
-    check-pcg128_once_insecure check-pcg128_oneseq_once_insecure
+    check-pcg128_once_insecure check-pcg128_oneseq_once_insecure           \
+    check-stream-io
 
 # special flags for some compilers
 CPPFLAGS_clang++ += \

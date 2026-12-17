@@ -1496,7 +1496,7 @@ operator>>(std::basic_istream<CharT,Traits>& in,
            extended<table_pow2, advance_pow2,
                     baseclass, extvalclass, kdd>& rng)
 {
-    extended<table_pow2, advance_pow2, baseclass, extvalclass> new_rng;
+    extended<table_pow2, advance_pow2, baseclass, extvalclass, kdd> new_rng;
     auto& base_rng = static_cast<baseclass&>(new_rng);
     in >> base_rng;
 

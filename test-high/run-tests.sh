@@ -81,6 +81,8 @@ rm -f actual/*
 ./check-pcg32_k16384 > actual/check-pcg32_k16384.out
 ./check-pcg32_k16384_fast > actual/check-pcg32_k16384_fast.out
 
+./check-stream-io > actual/check-stream-io.out
+
 find actual -type f -size -80c -delete
 
 if diff -ru -x .gitignore expected actual

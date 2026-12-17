@@ -73,3 +73,4 @@ check-pcg64_oneseq_once_insecure
 check-pcg64_unique
 check-pcg128_once_insecure
 check-pcg128_oneseq_once_insecure
+check-stream-io
