@@ -86,7 +86,6 @@
 #include <utility>
 #include <locale>
 #include <new>
-#include <stdexcept>
 
 #ifdef _MSC_VER
     #pragma warning(disable:4146)
