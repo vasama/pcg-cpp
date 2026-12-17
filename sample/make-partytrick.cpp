@@ -31,6 +31,7 @@
 #include <iostream>
 #include <random>
 
+#define PCG_ENABLE_IOSTREAM 1
 #include "pcg_random.hpp"
 
 /* 256 bytes of "non-random" data we want to place in the output sequence

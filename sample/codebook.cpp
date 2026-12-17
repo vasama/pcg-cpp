@@ -23,6 +23,7 @@
  * Outputs a little spy codebook
  */
 
+#define PCG_ENABLE_IOSTREAM 1
 #include "pcg_random.hpp"
 #include <cstdio>
 #include <iostream>

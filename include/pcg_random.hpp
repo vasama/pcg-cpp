@@ -79,11 +79,14 @@
 #include <cstring>
 #include <cassert>
 #include <limits>
-#include <iostream>
 #include <type_traits>
 #include <utility>
-#include <locale>
 #include <new>
+
+#ifdef PCG_ENABLE_IOSTREAM
+    #include <iostream>
+    #include <locale>
+#endif
 
 #ifdef _MSC_VER
     #pragma warning(disable:4146)
@@ -549,6 +552,7 @@ public:
                                      output_mixin1,output_previous1,
                                      stream_mixin_rhs, multiplier_mixin_rhs>&);
 
+#ifdef PCG_ENABLE_IOSTREAM
     template <typename CharT, typename Traits,
               typename xtype1, typename itype1,
               typename output_mixin1, bool output_previous1,
@@ -568,7 +572,10 @@ public:
                engine<xtype1, itype1,
                         output_mixin1, output_previous1,
                         stream_mixin1, multiplier_mixin1>& rng);
+#endif  // PCG_ENABLE_IOSTREAM
 };
+
+#ifdef PCG_ENABLE_IOSTREAM
 
 template <typename CharT, typename Traits,
           typename xtype, typename itype,
@@ -632,6 +639,8 @@ operator>>(std::basic_istream<CharT,Traits>& in,
     in.flags(orig_flags);
     return in;
 }
+
+#endif  // PCG_ENABLE_IOSTREAM
 
 
 template <typename xtype, typename itype,
@@ -1389,6 +1398,7 @@ public:
                            const extended<table_pow2_, advance_pow2_,
                                               baseclass_, extvalclass_, kdd_>&);
 
+#ifdef PCG_ENABLE_IOSTREAM
     template <typename CharT, typename Traits,
               bitcount_t table_pow2_, bitcount_t advance_pow2_,
               typename baseclass_, typename extvalclass_, bool kdd_>
@@ -1404,6 +1414,7 @@ public:
     operator>>(std::basic_istream<CharT,Traits>& in,
                extended<table_pow2_, advance_pow2_,
                         baseclass_, extvalclass_, kdd_>&);
+#endif  // PCG_ENABLE_IOSTREAM
 
 };
 
@@ -1462,6 +1473,8 @@ inline bool operator!=(const extended<table_pow2, advance_pow2,
     return !operator==(lhs, rhs);
 }
 
+#ifdef PCG_ENABLE_IOSTREAM
+
 template <typename CharT, typename Traits,
           bitcount_t table_pow2, bitcount_t advance_pow2,
           typename baseclass, typename extvalclass, bool kdd>
@@ -1519,6 +1532,8 @@ bail:
     in.flags(orig_flags);
     return in;
 }
+
+#endif  // PCG_ENABLE_IOSTREAM
 
 
 

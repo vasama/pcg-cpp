@@ -37,6 +37,7 @@
 
 #include <unistd.h>             // We use POSIX read/write for binary I/O
 
+#define PCG_ENABLE_IOSTREAM 1
 #include "pcg_random.hpp"
 
 int main()

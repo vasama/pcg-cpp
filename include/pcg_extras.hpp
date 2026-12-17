@@ -39,13 +39,23 @@
 #include <cstring>
 #include <cassert>
 #include <limits>
-#include <iostream>
 #include <type_traits>
 #include <utility>
-#include <locale>
 #include <iterator>
 
-#ifdef __GNUC__
+/*
+ * iostream support is only provided if PCG_ENABLE_IOSTREAM is defined.
+ * Otherwise <iostream> is not included, and the stream insertion/extraction
+ * operators for generators and 128-bit integers (and printable_typename)
+ * are not defined.
+ */
+
+#ifdef PCG_ENABLE_IOSTREAM
+    #include <iostream>
+    #include <locale>
+#endif
+
+#if defined(__GNUC__) && defined(PCG_ENABLE_IOSTREAM)
     #include <cxxabi.h>
 #endif
 
@@ -106,6 +116,8 @@ namespace pcg_extras {
 #else
     typedef PCG_BITCOUNT_T bitcount_t;
 #endif
+
+#ifdef PCG_ENABLE_IOSTREAM
 
 /*
  * C++ requires us to be able to serialize RNG state by printing or reading
@@ -247,6 +259,8 @@ inline std::istream& operator>>(std::istream& in, uint8_t& value)
 {
     return pcg_extras::operator>> <char>(in, value);
 }
+
+#endif  // PCG_ENABLE_IOSTREAM
 
 
 
@@ -637,7 +651,7 @@ public:
 //
 // to print out my_foo_type_t (or its concrete type if it is a synonym)
 
-#if __cpp_rtti || __GXX_RTTI
+#if (__cpp_rtti || __GXX_RTTI) && defined(PCG_ENABLE_IOSTREAM)
 
 template <typename T>
 struct printable_typename {};
@@ -659,7 +673,7 @@ std::ostream& operator<<(std::ostream& out, printable_typename<T>) {
     return out;
 }
 
-#endif  // __cpp_rtti || __GXX_RTTI
+#endif  // (__cpp_rtti || __GXX_RTTI) && PCG_ENABLE_IOSTREAM
 
 } // namespace pcg_extras
 

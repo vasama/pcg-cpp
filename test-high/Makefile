@@ -37,6 +37,9 @@ TARGETS           = \
     check-pcg128_once_insecure check-pcg128_oneseq_once_insecure           \
     check-stream-io
 
+# Checks that pass if they compile (there is nothing to run)
+COMPILE_CHECKS    = no-iostream.o
+
 # special flags for some compilers
 CPPFLAGS_clang++ += \
 	-Weverything \
@@ -52,9 +55,9 @@ CPPFLAGS += -I../include -Wall -Wextra $(CPPFLAGS_$(CXX))
 CXXFLAGS += -std=c++11
 CC       = $(CXX)       # Cheat so that linking uses the C++ compiler
 
-all: $(TARGETS)
+all: $(TARGETS) $(COMPILE_CHECKS)
 
-test: $(TARGETS)
+test: $(TARGETS) $(COMPILE_CHECKS)
 	sh run-tests.sh
 
 clean:

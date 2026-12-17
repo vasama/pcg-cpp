@@ -38,6 +38,7 @@
 
 #include <unistd.h>
 
+#define PCG_ENABLE_IOSTREAM 1
 #include "pcg_random.hpp"
 
 static const char* saved_state = 

@@ -35,6 +35,18 @@ to just type
 
 To build the demo programs.
 
+## Configuration
+
+Some features are only included if a macro is defined.  Define it on the
+compiler command line (e.g., `-DPCG_ENABLE_IOSTREAM`) so that every
+translation unit sees the same setting.
+
+* `PCG_ENABLE_IOSTREAM` -- include `<iostream>`, and define the stream I/O
+  operators (`<<` and `>>`) for generators and 128-bit integers, and
+  `pcg_extras::printable_typename`.  Without it, generators can't be written
+  to or read from streams, so they don't fully meet the C++ standard's
+  requirements for random number engines.
+
 ## Testing
 
 Run

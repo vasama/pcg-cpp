@@ -35,6 +35,7 @@
 #include <numeric>
 #include <random>       // for random_device
 
+#define PCG_ENABLE_IOSTREAM 1
 #include "pcg_random.hpp"
 
 // This code can be compiled with the preprocessor symbol RNG set to the
