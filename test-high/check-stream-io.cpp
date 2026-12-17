@@ -64,11 +64,13 @@ static int failures = 0;
 
 int main()
 {
-    // Normal generators, including 8-bit state and output
+    // Normal generators, including 8-bit and 128-bit state and output
     CHECK(pcg32)
     CHECK(pcg32_oneseq)
     CHECK(pcg32_fast)
+    CHECK(pcg64)
     CHECK(pcg8_once_insecure)
+    CHECK(pcg128_once_insecure)
 
     // Extended generators, both k-dimensionally equidistributed (k)
     // and not (c)

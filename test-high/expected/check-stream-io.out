@@ -1,7 +1,9 @@
 pcg32: ok
 pcg32_oneseq: ok
 pcg32_fast: ok
+pcg64: ok
 pcg8_once_insecure: ok
+pcg128_once_insecure: ok
 pcg32_k2: ok
 pcg32_k64: ok
 pcg32_k64_fast: ok
